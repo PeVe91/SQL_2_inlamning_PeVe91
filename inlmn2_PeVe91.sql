@@ -44,13 +44,13 @@ values
 
 insert into visit(visit_date, diagnosis, fee, pet_id)
 values
-    (2026-01-10, 'Vaccination', 450, 1),
-    (2026-03-02, 'Kloklippning', 150, 1),
-    (2026-02-14, 'Öroninflammation', 600, 2),
-    (2026-01-20, 'Hälta', 800, 3),
-    (2026-04-05, 'Kontroll', 300, 3),
-    (2026-02-28, 'Tandkontroll', 350, 4),
-    (2026-12-15, 'Beteendeterapi', 1200, 5);
+    ('2026-01-10', 'Vaccination', 450, 1),
+    ('2026-03-02', 'Kloklippning', 150, 1),
+    ('2026-02-14', 'Öroninflammation', 600, 2),
+    ('2026-01-20', 'Hälta', 800, 3),
+    ('2026-04-05', 'Kontroll', 300, 3),
+    ('2026-02-28', 'Tandkontroll', 350, 4),
+    ('2026-12-15', 'Beteendeterapi', 1200, 5);
 
 -- Del B
 
@@ -79,4 +79,14 @@ where pet_id = 1;
 -- REFERENCES `owner` (`owner_id`))
 
 -- Uppgift 6
+start transaction;
+insert into owner(owner_name, owner_phone)
+values
+    ('Lena Björk', '0705555555');
 
+update pet
+set owner_id = 5
+where pet_id = 1;
+commit;
+
+select * from owner;
