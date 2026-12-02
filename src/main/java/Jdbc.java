@@ -7,23 +7,16 @@ public class Jdbc {
         String user = "root";
         String password = System.getenv("DB_PASSWORD");
 
-        Connection connection = DriverManager.getConnection(
-                url, user, password
-        );
-
         String sql = "SELECT * FROM pet";
 
-        PreparedStatement statement = connection.prepareStatement(sql);
-
-        ResultSet result = statement.executeQuery();
-
-        while (result.next()) {
-            System.out.println(result.getString("pet_name"));
+        try (
+                Connection connection = DriverManager.getConnection(url, user, password);
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet result = statement.executeQuery()
+        ) {
+            while (result.next()) {
+                System.out.println(result.getString("pet_name"));
+            }
         }
-
-        result.close();
-        statement.close();
-
-        connection.close();
     }
 }
