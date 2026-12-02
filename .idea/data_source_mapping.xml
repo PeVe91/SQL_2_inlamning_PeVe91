@@ -2,5 +2,6 @@
 <project version="4">
   <component name="DataSourcePerFileMappings">
     <file url="file://$PROJECT_DIR$/inlmn2_PeVe91.sql" value="d58a3910-f6cd-4b8d-8bed-58057f883a68" />
+    <file url="file://$PROJECT_DIR$/src/main/java/Jdbc.java" value="d58a3910-f6cd-4b8d-8bed-58057f883a68" />
   </component>
 </project>
