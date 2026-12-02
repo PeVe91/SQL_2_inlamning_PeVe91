@@ -89,4 +89,5 @@ set owner_id = 5
 where pet_id = 1;
 commit;
 
-select * from owner;
+
+
