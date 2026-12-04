@@ -7,8 +7,16 @@ att vi kan finna oss i en situation där vi har motstridig data i olika tabeller
 # Del C
 ## Uppgift 7
 JDBC: String sql = "SELECT * FROM pet";
-JPA: List<Pet> pets = em.createQuery("SELECT p FROM Pet p", Pet.class)
-.getResultList();
+
+JPA: select
+p1_0.pet_id,
+p1_0.owner_id,
+p1_0.pet_name,
+p1_0.species
+from
+pet p1_0
+
+Jdbc använder hårdkodad SQL, medan Jpa använder entiteter i form av javaklasser för att specificera vilka kolumner som ska hämtas. Hibernate genererar också egna alias för tabeller.
 
 JDBC ger en tydligare överblick över vad som händer och gör det lättare att kontrollera vilka SQL-frågor som skickas, men kräver mer hands on-hantering vid omvandling till java-objekt.
 
